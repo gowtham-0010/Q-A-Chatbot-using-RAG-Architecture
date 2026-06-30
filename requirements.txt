@@ -1,0 +1,50 @@
+# ============================================================
+# requirements.txt
+# ============================================================
+
+# Core NLP & Embeddings
+sentence-transformers==2.7.0
+transformers==4.40.0
+torch==2.2.0
+
+# Vector Databases
+faiss-cpu==1.8.0
+chromadb==0.5.0
+
+# LLM Providers
+google-generativeai==0.7.0        # Gemini (FREE tier — recommended)
+openai==1.30.0                    # OpenAI GPT (optional)
+
+# RAG Framework
+langchain==0.2.0
+langchain-community==0.2.0
+langchain-openai==0.1.7
+
+# Text Processing
+beautifulsoup4==4.12.3
+nltk==3.8.1
+regex==2024.4.28
+
+# Reranking
+sentence-transformers==2.7.0   # also handles cross-encoders
+
+# Evaluation
+rouge-score==0.1.2
+bert-score==0.3.13
+evaluate==0.4.2
+
+# Web App
+streamlit==1.35.0
+
+# Config & Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.1
+tqdm==4.66.4
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.0
+seaborn==0.13.2
+plotly==5.22.0
+
+# Serialization
+pickle5==0.0.12

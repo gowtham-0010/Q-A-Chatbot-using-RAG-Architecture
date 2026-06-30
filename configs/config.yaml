@@ -1,0 +1,69 @@
+# ============================================================
+# configs/config.yaml
+# Central configuration for the RAG Chatbot project
+# ============================================================
+
+# ----- Data Settings -----
+data:
+  raw_path: "data/raw/nq-train.jsonl"
+  processed_path: "data/processed/"
+  sample_limit: 5000                   # Set null to use full dataset
+  chunk_size: 500                      # Characters per chunk
+  chunk_overlap: 50                    # Overlap between chunks
+
+# ----- Embedding Settings -----
+embeddings:
+  model_name: "all-MiniLM-L6-v2"      # Fast & accurate
+  batch_size: 64
+  device: "cpu"                        # Change to "cuda" if GPU available
+  cache_path: "data/processed/embeddings.pkl"
+
+# ----- Vector Store Settings -----
+vector_store:
+  backend: "faiss"                     # Options: "faiss" or "chroma"
+  faiss_index_path: "data/processed/faiss_index.bin"
+  chroma_persist_dir: "data/processed/chroma_db"
+  collection_name: "nq_chunks"
+  top_k: 5                             # Number of chunks to retrieve
+
+# ----- Retrieval Settings -----
+retrieval:
+  use_reranking: true
+  reranker_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  rerank_top_k: 3                      # Final chunks after reranking
+
+# ----- Generation Settings -----
+#generation:
+
+generation:
+  provider: "groq"
+  groq_model: "llama-3.3-70b-versatile"
+  openai_model: "gpt-3.5-turbo"
+  huggingface_model: "google/flan-t5-base"
+  max_tokens: 512
+  temperature: 0.2
+
+#  provider: "gemini"                   # OPTIONS: "gemini" | "openai" | "huggingface"
+#
+  # Gemini settings (FREE tier — recommended)
+#  gemini_model: "gemini-2.0-flash"    # Free: 15 req/min, 1500 req/day
+
+  # OpenAI settings (paid)
+  openai_model: "gpt-3.5-turbo"
+
+  # HuggingFace settings (local, no API key)
+  huggingface_model: "google/flan-t5-base"
+
+  max_tokens: 512
+  temperature: 0.2                     # Lower = more factual answers
+
+# ----- Evaluation Settings -----
+evaluation:
+  sample_size: 200
+  metrics: ["rouge", "bertscore"]
+  results_path: "data/processed/eval_results.json"
+
+# ----- Logging -----
+logging:
+  level: "INFO"
+  log_file: "logs/rag_chatbot.log"

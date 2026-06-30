@@ -1,5 +1,5 @@
 # Q&A Chatbot using RAG Architecture
-> **GUVI × HCL Capstone Project** — NLP, AI, Information Retrieval
+>  — NLP, AI, Information Retrieval
 
 ---
 
@@ -193,4 +193,4 @@ nohup streamlit run app/streamlit_app.py \
 
 ## 👤 Author
 
-**Your Name** | GUVI × HCL Capstone | 2024
+**Gowtham**
